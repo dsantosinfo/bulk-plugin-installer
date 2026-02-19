@@ -1,0 +1,42 @@
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node/npm (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer (if used)
+vendor/
+composer.phar
+
+# PHPStorm
+.phan/
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Build files
+dist/
+build/
+
+# WP specific
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/backup/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local

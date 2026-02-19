@@ -1,0 +1,617 @@
+/**
+ * Bulk Plugin Installer - Admin Styles
+ *
+ * @package BulkPluginInstaller
+ */
+
+/* Main container */
+.bpi-wrap {
+    max-width: 900px;
+    margin: 20px 0;
+}
+
+/* Title */
+.bpi-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.bpi-title .dashicons {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+    color: #2271b1;
+}
+
+.bpi-description {
+    color: #646970;
+    margin-bottom: 20px;
+}
+
+/* Section title */
+.bpi-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #1d2327;
+}
+
+/* Upload area */
+.bpi-upload-area {
+    border: 2px dashed #c3c4c7;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fff;
+    margin-bottom: 20px;
+}
+
+.bpi-upload-area:hover {
+    border-color: #2271b1;
+    background: #f6f7f7;
+}
+
+.bpi-upload-area.bpi-dragover {
+    border-color: #2271b1;
+    background: #e7f0f7;
+    border-style: solid;
+}
+
+.bpi-upload-area.bpi-uploading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.bpi-upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.bpi-upload-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #787c82;
+}
+
+.bpi-upload-area:hover .bpi-upload-icon {
+    color: #2271b1;
+}
+
+.bpi-upload-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1d2327;
+    margin: 0;
+}
+
+.bpi-upload-subtext {
+    font-size: 13px;
+    color: #646970;
+    margin: 0;
+}
+
+.bpi-file-input {
+    display: none;
+}
+
+/* File list container */
+.bpi-file-list-container {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.bpi-file-count {
+    font-weight: 400;
+    color: #646970;
+}
+
+.bpi-file-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.bpi-empty-message {
+    text-align: center;
+    color: #646970;
+    padding: 20px;
+    margin: 0;
+}
+
+/* File item */
+.bpi-file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.bpi-file-item:last-child {
+    margin-bottom: 0;
+}
+
+.bpi-file-item--installing {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.bpi-file-item--installed {
+    border-color: #68de7c;
+    background: #edfaef;
+}
+
+.bpi-file-item--activated {
+    border-color: #00a32a;
+    background: #edfaef;
+}
+
+.bpi-file-item--error {
+    border-color: #d63638;
+    background: #fcf0f1;
+}
+
+.bpi-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.bpi-file-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #787c82;
+    flex-shrink: 0;
+}
+
+.bpi-file-item--installed .bpi-file-icon,
+.bpi-file-item--activated .bpi-file-icon {
+    color: #00a32a;
+}
+
+.bpi-file-item--error .bpi-file-icon {
+    color: #d63638;
+}
+
+.bpi-file-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bpi-file-name {
+    font-weight: 500;
+    color: #1d2327;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bpi-file-meta {
+    font-size: 12px;
+    color: #646970;
+}
+
+.bpi-file-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Status badge */
+.bpi-status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bpi-status-badge--waiting {
+    background: #f0f0f1;
+    color: #646970;
+}
+
+.bpi-status-badge--installing {
+    background: #e7f0f7;
+    color: #2271b1;
+}
+
+.bpi-status-badge--installed {
+    background: #edfaef;
+    color: #00a32a;
+}
+
+.bpi-status-badge--activated {
+    background: #00a32a;
+    color: #fff;
+}
+
+.bpi-status-badge--error {
+    background: #fcf0f1;
+    color: #d63638;
+}
+
+/* Remove button */
+.bpi-remove-btn {
+    background: none;
+    border: none;
+    color: #d63638;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.bpi-remove-btn:hover {
+    background: #fcf0f1;
+}
+
+/* Options */
+.bpi-options {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f6f7f7;
+    border-radius: 4px;
+}
+
+.bpi-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.bpi-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.bpi-checkbox-text {
+    font-size: 14px;
+    color: #1d2327;
+}
+
+/* Actions */
+.bpi-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bpi-install-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+    justify-content: center;
+}
+
+.bpi-install-btn .bpi-spinner {
+    display: none;
+    animation: rotation 2s infinite linear;
+}
+
+.bpi-install-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bpi-clear-btn {
+    background: #f0f0f1;
+    border-color: #c3c4c7;
+}
+
+.bpi-clear-btn:hover {
+    background: #e0e0e1;
+    border-color: #a7aaad;
+}
+
+.bpi-clear-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Progress bar */
+.bpi-progress-bar {
+    position: relative;
+    height: 24px;
+    background: #f0f0f1;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.bpi-progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #2271b1, #135e96);
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.bpi-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+/* Log container */
+.bpi-log-container {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.bpi-log-list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 10px;
+    background: #f6f7f7;
+    margin-bottom: 15px;
+}
+
+/* Log entry */
+.bpi-log-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #fff;
+    border-radius: 4px;
+    border-left: 3px solid #c3c4c7;
+}
+
+.bpi-log-entry:last-child {
+    margin-bottom: 0;
+}
+
+.bpi-log-entry--installing {
+    border-left-color: #2271b1;
+}
+
+.bpi-log-entry--installed {
+    border-left-color: #68de7c;
+}
+
+.bpi-log-entry--activated {
+    border-left-color: #00a32a;
+}
+
+.bpi-log-entry--error {
+    border-left-color: #d63638;
+}
+
+.bpi-log-status {
+    flex-shrink: 0;
+}
+
+.bpi-log-spinner,
+.bpi-log-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #2271b1;
+}
+
+.bpi-log-spinner {
+    animation: rotation 2s infinite linear;
+}
+
+.bpi-log-entry--installed .bpi-log-icon,
+.bpi-log-entry--activated .bpi-log-icon {
+    color: #00a32a;
+}
+
+.bpi-log-entry--error .bpi-log-icon {
+    color: #d63638;
+}
+
+.bpi-log-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bpi-log-name {
+    display: block;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 2px;
+}
+
+.bpi-log-message {
+    display: block;
+    font-size: 12px;
+    color: #646970;
+    word-break: break-word;
+}
+
+/* Summary */
+.bpi-summary {
+    padding: 15px;
+    background: #f0f6fc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    color: #1d2327;
+    line-height: 1.6;
+}
+
+/* Complete actions */
+.bpi-complete-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 15px;
+    border-top: 1px solid #dcdcde;
+}
+
+/* Animation */
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.bpi-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Upload Overlay */
+.bpi-upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.bpi-upload-area {
+    position: relative;
+}
+
+.bpi-upload-overlay-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.bpi-upload-spinner {
+    margin-bottom: 15px;
+}
+
+.bpi-upload-spinner .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #2271b1;
+}
+
+.bpi-upload-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1d2327;
+    margin-bottom: 15px;
+}
+
+.bpi-upload-progress-bar {
+    width: 200px;
+    height: 8px;
+    background: #dcdcde;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto 10px;
+}
+
+.bpi-upload-progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #2271b1, #135e96);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.bpi-upload-percent {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2271b1;
+}
+
+/* Plugins page button */
+.plugins-php .bpi-plugins-page-btn {
+    margin-left: 10px;
+}
+
+.plugins-php .bpi-plugins-page-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: text-top;
+    margin-right: 4px;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .bpi-upload-area {
+        padding: 30px 15px;
+    }
+
+    .bpi-upload-icon {
+        font-size: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .bpi-file-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .bpi-file-status {
+        align-self: flex-end;
+    }
+
+    .bpi-actions {
+        flex-direction: column;
+    }
+
+    .bpi-install-btn,
+    .bpi-clear-btn {
+        width: 100%;
+    }
+
+    .bpi-complete-actions {
+        flex-direction: column;
+    }
+
+    .bpi-complete-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
