@@ -543,6 +543,7 @@
         const summary = {
             total: state.files.length,
             installed: state.files.filter(f => f.status === 'installed').length,
+            updated: state.files.filter(f => f.status === 'updated').length,
             activated: state.files.filter(f => f.status === 'activated').length,
             errors: state.files.filter(f => f.status === 'error').length
         };
@@ -552,6 +553,7 @@
         summaryHtml += summary.total + ' plugins processed: ';
         const parts = [];
         if (summary.activated > 0) parts.push(summary.activated + ' activated');
+        if (summary.updated > 0) parts.push(summary.updated + ' updated');
         if (summary.installed > 0) parts.push(summary.installed + ' installed');
         if (summary.errors > 0) parts.push(summary.errors + ' failed');
         summaryHtml += parts.join(', ');

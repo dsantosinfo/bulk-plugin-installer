@@ -141,6 +141,8 @@ class BPI_Ajax_Handler {
         if ($result['success']) {
             if ($result['status'] === 'activated') {
                 $this->logger->log_activation($filename, $result['message'], $result['plugin_name']);
+            } elseif ($result['status'] === 'updated') {
+                $this->logger->log_success($filename, $result['message'], $result['plugin_name']);
             } else {
                 $this->logger->log_success($filename, $result['message'], $result['plugin_name']);
             }
@@ -215,16 +217,10 @@ class BPI_Ajax_Handler {
             return $result;
         }
 
-        // Validate MIME type
-        $allowed_types = array(
-            'application/zip',
-            'application/x-zip-compressed',
-            'application/x-zip',
-            'application/octet-stream',
-        );
-
-        if (!in_array($file['type'], $allowed_types, true)) {
-            $result['message'] = __('Invalid MIME type. Only ZIP files are allowed.', 'bulk-plugin-installer');
+        // Validate MIME type using WordPress secure function
+        $wp_filetype = wp_check_filetype_and_ext($file['tmp_name'], $file['name']);
+        if ('zip' !== $wp_filetype['ext']) {
+            $result['message'] = __('Invalid file type. Only ZIP files are allowed.', 'bulk-plugin-installer');
             return $result;
         }
 

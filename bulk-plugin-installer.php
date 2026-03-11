@@ -141,13 +141,19 @@ final class BPI_Plugin {
             // Add .htaccess to prevent direct access
             $htaccess = $temp_dir . '/.htaccess';
             if (!file_exists($htaccess)) {
-                file_put_contents($htaccess, 'deny from all');
+                $htaccess_content = 'deny from all';
+                if (false === file_put_contents($htaccess, $htaccess_content)) {
+                    error_log('BPI: Failed to create .htaccess file in ' . $temp_dir);
+                }
             }
 
             // Add index.php for security
             $index = $temp_dir . '/index.php';
             if (!file_exists($index)) {
-                file_put_contents($index, '<?php // Silence is golden');
+                $index_content = '<?php // Silence is golden';
+                if (false === file_put_contents($index, $index_content)) {
+                    error_log('BPI: Failed to create index.php file in ' . $temp_dir);
+                }
             }
         }
     }
@@ -228,6 +234,7 @@ final class BPI_Plugin {
                     'waiting' => __('Waiting', 'bulk-plugin-installer'),
                     'installing' => __('Installing', 'bulk-plugin-installer'),
                     'installed' => __('Installed', 'bulk-plugin-installer'),
+                    'updated' => __('Updated', 'bulk-plugin-installer'),
                     'activated' => __('Activated', 'bulk-plugin-installer'),
                     'error' => __('Error', 'bulk-plugin-installer'),
                     'dropFiles' => __('Drop plugin ZIP files here', 'bulk-plugin-installer'),

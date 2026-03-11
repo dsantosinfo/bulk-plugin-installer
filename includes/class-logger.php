@@ -33,10 +33,23 @@ class BPI_Logger {
      * Constructor
      */
     public function __construct() {
-        if (!session_id()) {
-            session_start();
+        // Generate a unique session ID using WordPress functions (no PHP sessions)
+        $this->session_id = $this->generate_session_id();
+    }
+
+    /**
+     * Generate a unique session ID
+     *
+     * @return string
+     */
+    private function generate_session_id() {
+        // Use wp_generate_uuid4() if available (WordPress 4.7+)
+        if (function_exists('wp_generate_uuid4')) {
+            return wp_generate_uuid4();
         }
-        $this->session_id = session_id();
+
+        // Fallback for older WordPress versions
+        return uniqid('bpi_', true) . '_' . wp_rand(10000, 99999);
     }
 
     /**

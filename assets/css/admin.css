@@ -156,6 +156,11 @@
     background: #edfaef;
 }
 
+.bpi-file-item--updated {
+    border-color: #00a32a;
+    background: #e7f5ea;
+}
+
 .bpi-file-item--activated {
     border-color: #00a32a;
     background: #edfaef;
@@ -240,6 +245,11 @@
 .bpi-status-badge--installed {
     background: #edfaef;
     color: #00a32a;
+}
+
+.bpi-status-badge--updated {
+    background: #00a32a;
+    color: #fff;
 }
 
 .bpi-status-badge--activated {
@@ -401,6 +411,10 @@
 
 .bpi-log-entry--installed {
     border-left-color: #68de7c;
+}
+
+.bpi-log-entry--updated {
+    border-left-color: #00a32a;
 }
 
 .bpi-log-entry--activated {
